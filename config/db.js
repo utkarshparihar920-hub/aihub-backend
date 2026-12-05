@@ -1,8 +1,11 @@
 const mongoose = require("mongoose");
 const dns = require("node:dns");
 
-// Use the active Wi-Fi network's DNS server
-dns.setServers(["172.20.10.1"]);
+// Use the hotspot DNS only during local development.
+// Render will use its own default DNS resolver.
+if (process.env.NODE_ENV !== "production") {
+    dns.setServers(["172.20.10.1"]);
+}
 
 const connectDB = async () => {
     try {
